@@ -53,3 +53,8 @@ Run from source without building: `./run.sh` on macOS, or
 
 Icons: `icons/make_icon.swift` draws the master image; `AppIcon.icns` (macOS), `icon.ico`
 (Windows) and `icon.png` (Linux) are made from it.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The downloads also bundle Python (PSF license), Tcl/Tk (BSD-style)
+and pyserial (BSD-3-Clause), each under its own license.
