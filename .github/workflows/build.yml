@@ -1,0 +1,34 @@
+# Builds the macOS, Windows and Linux apps. Start it from the Actions tab ("Run workflow"),
+# or push a tag like v1.0. The downloads appear under the run's "Artifacts".
+name: build
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest, ubuntu-22.04]  # 22.04: older glibc, so the binary runs on more distros
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python build.py
+      # upload-artifact drops the executable bit, so the macOS app and Linux binary go in archives first.
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent "dist/Serial Terminal.app" Serial-Terminal-macOS.zip
+      - if: runner.os == 'Linux'
+        run: tar czf serial-terminal-linux.tar.gz dist/serial-terminal install-linux.sh icons/icon.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-terminal-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            Serial-Terminal-macOS.zip
+            serial-terminal-linux.tar.gz
+            dist/Serial Terminal.exe
