@@ -14,7 +14,7 @@
 7. Auto-reconnect: when the port disappears (cable or board unplugged) it is reopened
    as soon as it comes back, and the view marks both events.
 
-Install as an app (macOS, Windows, Linux): see README.md, built by build.py.
+Install as an app (macOS, Windows, Linux): see README.md, built by build_app.py.
 Run from source:  ./run.sh (macOS)  or  python3 serial_terminal.py  (Python 3.8+, Tk 8.6+, pyserial 3.5)
 """
 from __future__ import annotations

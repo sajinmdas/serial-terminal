@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the Linux build for the current user: the program in ~/.local/bin and a
 # "Serial Terminal" entry with icon in the applications menu. No root needed.
-# Usage: sh install-linux.sh      (after python3 build.py, or from the unpacked release tarball)
+# Usage: sh install-linux.sh      (after python3 build_app.py, or from the unpacked release tarball)
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BIN="$HOME/.local/bin/serial-terminal"

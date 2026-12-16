@@ -5,7 +5,10 @@
   Windows  dist/Serial Terminal.exe   (single file, no Python needed)
   Linux    dist/serial-terminal       (then: sh install-linux.sh)
 
-Usage:  python3 build.py        (py build.py on Windows)
+Usage:  python3 build_app.py        (py build_app.py on Windows)
+
+Not named build.py: that name hides PyPA's `build` module, so `python -m build` (the PyPI
+package build) would run this script instead.
 
 The app bundles its own Python, Tk and pyserial, so the target machine needs nothing installed.
 PyInstaller cannot cross-compile: run this once on each OS, or let .github/workflows/build.yml

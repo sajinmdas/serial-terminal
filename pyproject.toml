@@ -1,0 +1,32 @@
+# For PyPI: pipx install serial-terminal (needs a Python with Tk). The standalone apps come from build_app.py.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serial-terminal"
+version = "1.0.0"
+description = "GUI serial monitor for board bring-up"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.8"
+dependencies = ["pyserial>=3.5"]
+keywords = ["serial", "uart", "terminal", "pyserial", "embedded"]
+classifiers = [
+    "Environment :: X11 Applications :: Tk",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware",
+    "Topic :: Terminals :: Serial",
+]
+
+[project.urls]
+Homepage = "https://github.com/sajinmdas/serial-terminal"
+
+[project.gui-scripts]
+serial-terminal = "serial_terminal:main"
+
+[tool.setuptools]
+py-modules = ["serial_terminal"]

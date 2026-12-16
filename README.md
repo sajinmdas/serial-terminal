@@ -14,6 +14,13 @@ Each download carries its own Python, so nothing else needs to be installed.
 | Windows 10 / 11 (64-bit) | `Serial-Terminal-Windows.exe` | Nothing to install: double-click it. Right-click → Pin to Start if you like. |
 | Linux x86-64 (Ubuntu 20.04+, Debian 11+, similar) | `serial-terminal-linux-x86_64.tar.gz` | `tar xzf serial-terminal-linux-x86_64.tar.gz && sh install-linux.sh` |
 
+Or with Homebrew on macOS:
+
+```
+brew trust --tap sajinmdas/tap
+brew install --cask sajinmdas/tap/serial-terminal
+```
+
 **First launch.** The app is not code-signed, so the OS warns once:
 
 - macOS: "Apple could not verify…" → Done, then System Settings → Privacy & Security → scroll
@@ -32,7 +39,7 @@ Needs Python 3.8+ with Tk 8.6+ (python.org installer on macOS and Windows;
 `sudo apt install python3-tk python3-venv` on Debian/Ubuntu). Builds for the OS it runs on:
 
 ```
-python3 build.py        # Windows: py build.py
+python3 build_app.py        # Windows: py build_app.py
 ```
 
 Output in `dist/`: `Serial Terminal.app` (macOS), `Serial Terminal.exe` (Windows),
@@ -42,7 +49,7 @@ Linux build from a Mac or any machine with Docker (builds on Debian 11, so the b
 Ubuntu 20.04+, Debian 11+ and other distros of that age or newer):
 
 ```
-docker run --rm --platform linux/amd64 -v "$PWD":/src python:3.13-bullseye bash -c 'cp -r /src /work && cd /work && rm -rf .venv-build build dist && python build.py && tar czf /src/dist/serial-terminal-linux-x86_64.tar.gz dist/serial-terminal install-linux.sh icons/icon.png'
+docker run --rm --platform linux/amd64 -v "$PWD":/src python:3.13-bullseye bash -c 'cp -r /src /work && cd /work && rm -rf .venv-build build dist && python build_app.py && tar czf /src/dist/serial-terminal-linux-x86_64.tar.gz dist/serial-terminal install-linux.sh icons/icon.png'
 ```
 
 All three at once on GitHub: Actions → **build** → Run workflow. The run page lists the three

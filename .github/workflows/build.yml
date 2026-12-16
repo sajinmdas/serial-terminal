@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python build.py
+      - run: python build_app.py
       # upload-artifact drops the executable bit, so the macOS app and Linux binary go in archives first.
       - if: runner.os == 'macOS'
         run: ditto -c -k --keepParent "dist/Serial Terminal.app" Serial-Terminal-macOS.zip
