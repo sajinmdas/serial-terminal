@@ -3,6 +3,8 @@
 GUI serial monitor for board bring-up: port list with USB VID:PID, any baud / frame format,
 RTS/DTR/BREAK control, live CTS/DSR/RI/CD, hex view and send, find, log to file, auto-reconnect.
 
+![Serial Terminal on macOS, connected to a dev board](docs/screenshot.jpg)
+
 ## Download
 
 Get the latest version from **[Releases](https://github.com/sajinmdas/serial-terminal/releases/latest)**.
